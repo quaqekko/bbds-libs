@@ -1,0 +1,15 @@
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.table th[role="button"] {
+  user-select: none;
+}
+
+.table th[role="button"]:hover {
+  background-color: rgba(13, 110, 253, 0.08);
+}
+
+.form-check-input {
+  cursor: pointer;
+}
