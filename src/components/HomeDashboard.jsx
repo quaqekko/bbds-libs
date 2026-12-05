@@ -157,8 +157,10 @@ export default function HomeDashboard({
     datasets: [
       {
         data: [summary.paidCount, summary.unpaidCount],
-        backgroundColor: ['#198754', '#dc3545'],
-        borderWidth: 2
+        backgroundColor: ['#10b981', '#f43f5e'],
+        hoverBackgroundColor: ['#059669', '#e11d48'],
+        borderWidth: 0,
+        hoverOffset: 4
       }
     ]
   };
@@ -175,79 +177,92 @@ export default function HomeDashboard({
         type: 'line',
         label: 'Tổng số tiền đóng',
         data: monthlyChartSummaries.map((s) => s.actualTotal),
-        borderColor: '#198754',
-        backgroundColor: '#198754',
-        tension: 0.3,
-        borderWidth: 2,
+        borderColor: '#10b981',
+        backgroundColor: '#10b981',
+        tension: 0.35,
+        borderWidth: 2.5,
+        pointRadius: 3.5,
         yAxisID: 'y'
       },
       {
         type: 'line',
         label: 'Số tiền chi',
         data: monthlyChartSummaries.map((s) => s.totalExpense),
-        borderColor: '#dc3545',
-        backgroundColor: '#dc3545',
-        tension: 0.3,
-        borderWidth: 2,
+        borderColor: '#f43f5e',
+        backgroundColor: '#f43f5e',
+        tension: 0.35,
+        borderWidth: 2.5,
+        pointRadius: 3.5,
         yAxisID: 'y'
       },
       {
         type: 'bar',
         label: 'Thu / mỗi cầu thủ',
         data: monthlyChartSummaries.map((s) => s.contributionPerPlayer),
-        backgroundColor: 'rgba(13, 110, 253, 0.55)',
-        borderColor: '#0d6efd',
-        borderWidth: 1,
-        borderRadius: 4,
+        backgroundColor: 'rgba(99, 102, 241, 0.25)',
+        borderColor: '#6366f1',
+        borderWidth: 1.5,
+        borderRadius: 6,
         yAxisID: 'y'
       },
       {
         type: 'line',
         label: 'Cầu thủ active',
         data: monthlyChartSummaries.map((s) => s.activePlayerCount),
-        borderColor: '#fd7e14',
-        backgroundColor: '#fd7e14',
+        borderColor: '#f59e0b',
+        backgroundColor: '#f59e0b',
         borderDash: [5, 5],
-        tension: 0.3,
+        tension: 0.35,
         borderWidth: 2,
+        pointRadius: 3,
         yAxisID: 'y1'
       }
     ]
   };
 
+  const getInitials = (fullName = '') => {
+    const parts = fullName.trim().split(/\s+/).filter(Boolean);
+    if (parts.length === 0) return '?';
+    if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+    return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+  };
+
   return (
     <div>
       {/* Layout tổng hợp thông tin của tháng */}
-      <div className="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+      <div className="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
         <div>
-          <h4 className="mb-0 fw-bold text-dark">
+          <div className="text-uppercase text-muted fw-bold" style={{ fontSize: '0.72rem', letterSpacing: '0.06em' }}>
+            Bảng điều khiển CLB
+          </div>
+          <h3 className="mb-1 fw-bold text-dark" style={{ letterSpacing: '-0.02em' }}>
             Tổng quan {formatMonthLabel(selectedMonth)}
-          </h4>
+          </h3>
           {!summary.hasFund && (
-            <span className="text-danger small">
-              <i className="bi bi-exclamation-triangle me-1"></i>
+            <div className="pill-badge pill-rose mt-1">
+              <i className="bi bi-exclamation-triangle-fill"></i>
               Chưa có thông tin quỹ cho tháng này. Nhấn &quot;Thêm Quỹ tháng mới&quot; để khởi tạo.
-            </span>
+            </div>
           )}
         </div>
 
         {/* Layout phụ: Các nút thao tác */}
         {!isReadOnly && (
           <div className="d-flex flex-wrap gap-2">
-            <button type="button" className="btn btn-primary" onClick={onOpenAddFund}>
+            <button type="button" className="btn btn-indigo btn-modern" onClick={onOpenAddFund}>
               <i className="bi bi-plus-circle me-1"></i>
               Thêm Quỹ tháng mới
             </button>
             <button
               type="button"
-              className="btn btn-warning fw-semibold"
+              className="btn btn-amber-soft btn-modern"
               disabled={!summary.hasFund}
               onClick={onOpenUpdateExpenses}
             >
               <i className="bi bi-receipt me-1"></i>
               Cập nhật chi tiêu
             </button>
-            <button type="button" className="btn btn-success" onClick={onOpenAddPlayer}>
+            <button type="button" className="btn btn-emerald btn-modern" onClick={onOpenAddPlayer}>
               <i className="bi bi-person-plus me-1"></i>
               Thêm cầu thủ
             </button>
@@ -258,66 +273,80 @@ export default function HomeDashboard({
       {/* KPI Cards */}
       <div className="row row-cols-1 row-cols-sm-2 row-cols-lg-5 g-3 mb-4">
         <div className="col">
-          <div className="card border-0 shadow-sm h-100">
-            <div className="card-body">
-              <div className="text-muted small mb-1">Số trận / Tiền đóng</div>
-              <div className="fs-4 fw-bold text-dark">{summary.matchCount} trận</div>
-              <div className="small text-primary fw-semibold mt-1">
-                {formatVND(summary.contributionPerPlayer)} / cầu thủ
-              </div>
+          <div className="modern-card kpi-card h-100 p-3">
+            <div className="d-flex justify-content-between align-items-start mb-2">
+              <span className="text-muted small fw-semibold">Số trận / Tiền đóng</span>
+              <span className="kpi-icon-box kpi-icon-slate">
+                <i className="bi bi-dribbble"></i>
+              </span>
+            </div>
+            <div className="fs-4 fw-bold text-dark tabular-nums">{summary.matchCount} trận</div>
+            <div className="small text-primary fw-semibold mt-1 tabular-nums">
+              {formatVND(summary.contributionPerPlayer)} / cầu thủ
             </div>
           </div>
         </div>
 
         <div className="col">
-          <div className="card border-0 shadow-sm h-100">
-            <div className="card-body">
-              <div className="text-muted small mb-1">Cần đóng (Dự thu)</div>
-              <div className="fs-4 fw-bold text-primary">{formatVND(summary.expectedTotal)}</div>
-              <div className="small text-muted mt-1">
-                Sân {formatVND(summary.pitchFee)} + Nước {formatVND(summary.waterFee)}/người
-              </div>
+          <div className="modern-card kpi-card h-100 p-3">
+            <div className="d-flex justify-content-between align-items-start mb-2">
+              <span className="text-muted small fw-semibold">Cần đóng (Dự thu)</span>
+              <span className="kpi-icon-box kpi-icon-indigo">
+                <i className="bi bi-bullseye"></i>
+              </span>
+            </div>
+            <div className="fs-4 fw-bold text-primary tabular-nums">{formatVND(summary.expectedTotal)}</div>
+            <div className="small text-muted mt-1 tabular-nums">
+              Sân {formatVND(summary.pitchFee)} + Nước {formatVND(summary.waterFee)}/người
             </div>
           </div>
         </div>
 
         <div className="col">
-          <div className="card border-0 shadow-sm h-100">
-            <div className="card-body">
-              <div className="text-muted small mb-1">Đã đóng / Còn thiếu</div>
-              <div className="fs-4 fw-bold text-success">{formatVND(summary.actualTotal)}</div>
-              <div className="small text-danger fw-semibold mt-1">
-                Còn thiếu: {formatVND(summary.missingAmount)}
-              </div>
+          <div className="modern-card kpi-card h-100 p-3">
+            <div className="d-flex justify-content-between align-items-start mb-2">
+              <span className="text-muted small fw-semibold">Đã đóng / Còn thiếu</span>
+              <span className="kpi-icon-box kpi-icon-emerald">
+                <i className="bi bi-cash-coin"></i>
+              </span>
+            </div>
+            <div className="fs-4 fw-bold text-success tabular-nums">{formatVND(summary.actualTotal)}</div>
+            <div className="small text-danger fw-semibold mt-1 tabular-nums">
+              Còn thiếu: {formatVND(summary.missingAmount)}
             </div>
           </div>
         </div>
 
         <div className="col">
-          <div className="card border-0 shadow-sm h-100">
-            <div className="card-body">
-              <div className="text-muted small mb-1">Chi tiêu / Số dư còn lại</div>
-              <div className="fs-4 fw-bold text-danger">{formatVND(summary.totalExpense)}</div>
-              <div
-                className={`small fw-semibold mt-1 ${
-                  summary.balance >= 0 ? 'text-success' : 'text-danger'
+          <div className="modern-card kpi-card h-100 p-3">
+            <div className="d-flex justify-content-between align-items-start mb-2">
+              <span className="text-muted small fw-semibold">Chi tiêu / Số dư</span>
+              <span className="kpi-icon-box kpi-icon-rose">
+                <i className="bi bi-receipt-cutoff"></i>
+              </span>
+            </div>
+            <div className="fs-4 fw-bold text-danger tabular-nums">{formatVND(summary.totalExpense)}</div>
+            <div
+              className={`small fw-semibold mt-1 tabular-nums ${summary.balance >= 0 ? 'text-success' : 'text-danger'
                 }`}
-              >
-                Số dư: {formatVND(summary.balance)}
-              </div>
+            >
+              Số dư: {formatVND(summary.balance)}
             </div>
           </div>
         </div>
 
         <div className="col">
-          <div className="card border-0 shadow-sm h-100">
-            <div className="card-body">
-              <div className="text-muted small mb-1">Cầu thủ Active & Đóng quỹ</div>
-              <div className="fs-4 fw-bold text-dark">{summary.activePlayerCount} Active</div>
-              <div className="small mt-1">
-                <span className="badge bg-success me-1">{summary.paidCount} Đã đóng</span>
-                <span className="badge bg-danger">{summary.unpaidCount} Chưa đóng</span>
-              </div>
+          <div className="modern-card kpi-card h-100 p-3">
+            <div className="d-flex justify-content-between align-items-start mb-2">
+              <span className="text-muted small fw-semibold">Cầu thủ Active &amp; Quỹ</span>
+              <span className="kpi-icon-box kpi-icon-amber">
+                <i className="bi bi-people-fill"></i>
+              </span>
+            </div>
+            <div className="fs-4 fw-bold text-dark tabular-nums">{summary.activePlayerCount} Active</div>
+            <div className="d-flex flex-wrap gap-1 mt-2">
+              <span className="pill-badge pill-emerald">{summary.paidCount} Đã đóng</span>
+              <span className="pill-badge pill-rose">{summary.unpaidCount} Chưa đóng</span>
             </div>
           </div>
         </div>
@@ -326,18 +355,27 @@ export default function HomeDashboard({
       {/* Charts Row */}
       <div className="row g-3 mb-4">
         <div className="col-lg-4">
-          <div className="card border-0 shadow-sm h-100">
-            <div className="card-header bg-white fw-semibold border-bottom-0 pt-3">
-              <i className="bi bi-pie-chart me-2 text-primary"></i>
-              Tình hình đóng quỹ ({formatMonthLabel(selectedMonth)})
+          <div className="modern-card h-100 p-3 p-lg-4">
+            <div className="d-flex align-items-center justify-content-between mb-3">
+              <h6 className="mb-0 fw-bold text-dark">
+                <i className="bi bi-pie-chart-fill me-2 text-success"></i>
+                Tình hình đóng quỹ
+              </h6>
+              <span className="pill-badge pill-slate">{formatMonthLabel(selectedMonth)}</span>
             </div>
-            <div className="card-body d-flex align-items-center justify-content-center" style={{ maxHeight: 240 }}>
+            <div className="d-flex align-items-center justify-content-center" style={{ height: 230 }}>
               {summary.paidCount + summary.unpaidCount > 0 ? (
                 <Doughnut
                   data={doughnutData}
                   options={{
                     maintainAspectRatio: false,
-                    plugins: { legend: { position: 'bottom' } }
+                    cutout: '70%',
+                    plugins: {
+                      legend: {
+                        position: 'bottom',
+                        labels: { usePointStyle: true, padding: 16, font: { family: 'Plus Jakarta Sans', size: 12 } }
+                      }
+                    }
                   }}
                 />
               ) : (
@@ -348,12 +386,14 @@ export default function HomeDashboard({
         </div>
 
         <div className="col-lg-8">
-          <div className="card border-0 shadow-sm h-100">
-            <div className="card-header bg-white fw-semibold border-bottom-0 pt-3">
-              <i className="bi bi-graph-up-arrow me-2 text-primary"></i>
-              Thống kê thu chi &amp; cầu thủ active theo tháng
+          <div className="modern-card h-100 p-3 p-lg-4">
+            <div className="d-flex align-items-center justify-content-between mb-3">
+              <h6 className="mb-0 fw-bold text-dark">
+                <i className="bi bi-graph-up-arrow me-2 text-primary"></i>
+                Thống kê thu chi &amp; cầu thủ active theo tháng
+              </h6>
             </div>
-            <div className="card-body" style={{ height: 240 }}>
+            <div style={{ height: 230 }}>
               {monthlyChartSummaries.length > 0 ? (
                 <Chart
                   type="bar"
@@ -361,12 +401,21 @@ export default function HomeDashboard({
                   options={{
                     maintainAspectRatio: false,
                     interaction: { mode: 'index', intersect: false },
-                    plugins: { legend: { position: 'bottom' } },
+                    plugins: {
+                      legend: {
+                        position: 'bottom',
+                        labels: { usePointStyle: true, padding: 16, font: { family: 'Plus Jakarta Sans', size: 12 } }
+                      }
+                    },
                     scales: {
+                      x: {
+                        grid: { display: false }
+                      },
                       y: {
                         type: 'linear',
                         position: 'left',
                         beginAtZero: true,
+                        grid: { color: 'rgba(148, 163, 184, 0.16)', tickBorderDash: [4, 4] },
                         ticks: {
                           callback: (val) => `${(Number(val) / 1000).toLocaleString('vi-VN')}k`
                         }
@@ -392,15 +441,24 @@ export default function HomeDashboard({
       </div>
 
       {/* Bảng Danh sách tất cả các cầu thủ */}
-      <div className="card border-0 shadow-sm">
-        <div className="card-header bg-white py-3 d-flex justify-content-between align-items-center">
-          <h5 className="mb-0 fw-bold">
-            <i className="bi bi-people-fill me-2 text-primary"></i>
-            Danh sách cầu thủ ({filteredAndSortedPlayers.length}/{players.length})
-          </h5>
+      <div className="modern-card overflow-hidden">
+        <div className="px-3 px-lg-4 py-3 border-bottom d-flex flex-wrap justify-content-between align-items-center gap-2 bg-white">
+          <div className="d-flex align-items-center gap-2">
+            <span className="kpi-icon-box kpi-icon-indigo" style={{ width: 34, height: 34, fontSize: '0.95rem' }}>
+              <i className="bi bi-people-fill"></i>
+            </span>
+            <div>
+              <h5 className="mb-0 fw-bold text-dark" style={{ fontSize: '1.05rem' }}>
+                Danh sách cầu thủ
+              </h5>
+              <span className="text-muted small">
+                Hiển thị {filteredAndSortedPlayers.length} / {players.length} cầu thủ
+              </span>
+            </div>
+          </div>
           <button
             type="button"
-            className="btn btn-sm btn-outline-secondary"
+            className="btn btn-sm btn-outline-secondary btn-modern"
             onClick={() => {
               setNameFilter('');
               setTypeFilter('ALL');
@@ -416,15 +474,12 @@ export default function HomeDashboard({
         </div>
 
         <div className="table-responsive">
-          <table className="table table-hover align-middle mb-0">
-            <thead className="table-light">
+          <table className="table modern-table align-middle mb-0">
+            <thead>
               <tr>
-                <th style={{ width: 50 }}>#</th>
+                <th className="ps-3 ps-lg-4" style={{ width: 52 }}>#</th>
                 <th role="button" onClick={() => handleSort('name')}>
                   Tên cầu thủ {sortConfig.key === 'name' && (sortConfig.direction === 'asc' ? '▲' : '▼')}
-                </th>
-                <th role="button" onClick={() => handleSort('joinMonth')}>
-                  Tháng vào đội {sortConfig.key === 'joinMonth' && (sortConfig.direction === 'asc' ? '▲' : '▼')}
                 </th>
                 <th className="text-center" role="button" onClick={() => handleSort('prevActive')}>
                   Active tháng trước ({previousMonth}) {sortConfig.key === 'prevActive' && (sortConfig.direction === 'asc' ? '▲' : '▼')}
@@ -439,11 +494,14 @@ export default function HomeDashboard({
                   Số tiền đóng {sortConfig.key === 'amount' && (sortConfig.direction === 'asc' ? '▲' : '▼')}
                 </th>
                 <th className="text-center">Điểm danh</th>
-                <th className="text-center">Edit</th>
+                <th role="button" onClick={() => handleSort('joinMonth')}>
+                  Tháng vào đội {sortConfig.key === 'joinMonth' && (sortConfig.direction === 'asc' ? '▲' : '▼')}
+                </th>
+                <th className="text-center pe-3 pe-lg-4">Thao tác</th>
               </tr>
               {/* Filter Row */}
-              <tr className="bg-white">
-                <th></th>
+              <tr className="filter-row">
+                <th className="ps-3 ps-lg-4"></th>
                 <th>
                   <div className="d-flex gap-1">
                     <input
@@ -455,7 +513,7 @@ export default function HomeDashboard({
                     />
                     <select
                       className="form-select form-select-sm"
-                      style={{ maxWidth: 120 }}
+                      style={{ maxWidth: 125 }}
                       value={typeFilter}
                       onChange={(e) => setTypeFilter(e.target.value)}
                     >
@@ -464,15 +522,6 @@ export default function HomeDashboard({
                       <option value="Ngoại Binh">Ngoại Binh</option>
                     </select>
                   </div>
-                </th>
-                <th>
-                  <input
-                    type="text"
-                    className="form-control form-control-sm"
-                    placeholder="YYYY-MM"
-                    value={joinMonthFilter}
-                    onChange={(e) => setJoinMonthFilter(e.target.value)}
-                  />
                 </th>
                 <th></th>
                 <th>
@@ -499,56 +548,69 @@ export default function HomeDashboard({
                 </th>
                 <th></th>
                 <th></th>
-                <th></th>
+                <th>
+                  <input
+                    type="text"
+                    className="form-control form-control-sm"
+                    placeholder="YYYY-MM"
+                    value={joinMonthFilter}
+                    onChange={(e) => setJoinMonthFilter(e.target.value)}
+                  />
+                </th>
+                <th className="pe-3 pe-lg-4"></th>
               </tr>
             </thead>
             <tbody>
               {filteredAndSortedPlayers.length === 0 ? (
                 <tr>
-                  <td colSpan="9" className="text-center text-muted py-4">
+                  <td colSpan="9" className="text-center text-muted py-5">
+                    <i className="bi bi-search fs-3 d-block mb-2 opacity-50"></i>
                     Không tìm thấy cầu thủ phù hợp.
                   </td>
                 </tr>
               ) : (
                 filteredAndSortedPlayers.map((player, index) => (
-                  <tr key={player.id} className={!player.isActive ? 'table-secondary opacity-75' : ''}>
-                    <td className="text-muted">{index + 1}</td>
+                  <tr key={player.id} className={!player.isActive ? 'row-inactive' : ''}>
+                    <td className="ps-3 ps-lg-4 text-muted fw-medium tabular-nums">{index + 1}</td>
                     <td>
-                      <div className="fw-semibold">{player.name}</div>
-                      <div className="mt-1">
+                      <div className="d-flex align-items-center gap-2">
                         <span
-                          className={`badge ${
-                            player.type === 'Ngoại Binh'
-                              ? 'bg-warning text-dark'
-                              : 'bg-info-subtle text-info-emphasis'
-                          }`}
-                          style={{ fontSize: '0.7rem' }}
+                          className={`player-avatar ${player.type === 'Ngoại Binh' ? 'avatar-guest' : 'avatar-member'
+                            }`}
                         >
-                          {player.type}
+                          {getInitials(player.name)}
                         </span>
+                        <div>
+                          <div className="fw-semibold text-dark">{player.name}</div>
+                          <span
+                            className={`pill-badge mt-1 ${player.type === 'Ngoại Binh' ? 'pill-amber' : 'pill-indigo'
+                              }`}
+                            style={{ fontSize: '0.68rem', padding: '0.12rem 0.5rem' }}
+                          >
+                            {player.type}
+                          </span>
+                        </div>
                       </div>
                     </td>
-                    <td>{player.joinMonth}</td>
                     <td className="text-center">
                       <span
-                        className={`badge ${
-                          player.isActivePrevMonth
-                            ? 'bg-success-subtle text-success-emphasis'
-                            : 'bg-secondary-subtle text-secondary-emphasis'
-                        }`}
+                        className={`pill-badge ${player.isActivePrevMonth ? 'pill-emerald' : 'pill-slate'
+                          }`}
                       >
                         {player.isActivePrevMonth ? 'Active' : 'Deactive'}
                       </span>
                     </td>
                     <td className="text-center">
-                      <input
-                        type="checkbox"
-                        className="form-check-input fs-5"
-                        checked={player.isActive}
-                        disabled={isReadOnly}
-                        onChange={(e) => onTogglePlayerActive(player.id, e.target.checked)}
-                        title="Bật/tắt trạng thái Active trong tháng"
-                      />
+                      <div className="form-check form-switch d-inline-flex justify-content-center m-0">
+                        <input
+                          type="checkbox"
+                          className="form-check-input fs-5 m-0"
+                          checked={player.isActive}
+                          disabled={isReadOnly}
+                          onChange={(e) => onTogglePlayerActive(player.id, e.target.checked)}
+                          title="Bật/tắt trạng thái Active trong tháng"
+                        />
+                      </div>
                     </td>
                     <td className="text-center">
                       <input
@@ -560,7 +622,7 @@ export default function HomeDashboard({
                         title="Đánh dấu đã đóng/chưa đóng quỹ tháng"
                       />
                     </td>
-                    <td className="text-end fw-semibold">
+                    <td className="text-end fw-bold text-dark tabular-nums">
                       {formatVND(player.fundAmount)}
                     </td>
                     <td className="text-center">
@@ -577,19 +639,20 @@ export default function HomeDashboard({
                               : 'Chỉ điểm danh tuần hiện tại ở tháng hiện tại'
                           }
                         />
-                        <span className="badge bg-light text-dark border">
+                        <span className="pill-badge pill-slate tabular-nums">
                           {player.attendedMatches}/{player.totalMatches} trận
                         </span>
                       </div>
                     </td>
-                    <td className="text-center">
+                    <td className="text-muted tabular-nums">{player.joinMonth}</td>
+                    <td className="text-center pe-3 pe-lg-4">
                       {isReadOnly ? (
                         <span className="text-muted small">Chỉ xem</span>
                       ) : (
-                        <div className="btn-group btn-group-sm">
+                        <div className="d-inline-flex gap-1">
                           <button
                             type="button"
-                            className="btn btn-outline-primary"
+                            className="btn btn-sm btn-outline-primary rounded-3"
                             onClick={() => onOpenQuickEditPlayer(player)}
                             title="Sửa nhanh tên, tiền đóng, type"
                           >
@@ -597,7 +660,7 @@ export default function HomeDashboard({
                           </button>
                           <button
                             type="button"
-                            className="btn btn-outline-danger"
+                            className="btn btn-sm btn-outline-danger rounded-3"
                             onClick={() => {
                               if (window.confirm(`Bạn có chắc muốn xóa cầu thủ "${player.name}"?`)) {
                                 onDeletePlayer(player.id);
@@ -610,6 +673,7 @@ export default function HomeDashboard({
                         </div>
                       )}
                     </td>
+
                   </tr>
                 ))
               )}

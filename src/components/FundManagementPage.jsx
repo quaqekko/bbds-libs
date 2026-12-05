@@ -35,26 +35,26 @@ export default function FundManagementPage({
       {
         label: 'Dự thu',
         data: chartSummaries.map((s) => s.expectedTotal),
-        backgroundColor: 'rgba(13, 110, 253, 0.75)',
-        borderRadius: 4
+        backgroundColor: 'rgba(99, 102, 241, 0.8)',
+        borderRadius: 6
       },
       {
         label: 'Thực thu',
         data: chartSummaries.map((s) => s.actualTotal),
-        backgroundColor: 'rgba(25, 135, 84, 0.85)',
-        borderRadius: 4
+        backgroundColor: 'rgba(16, 185, 129, 0.85)',
+        borderRadius: 6
       },
       {
         label: 'Tổng chi',
         data: chartSummaries.map((s) => s.totalExpense),
-        backgroundColor: 'rgba(220, 53, 69, 0.8)',
-        borderRadius: 4
+        backgroundColor: 'rgba(244, 63, 94, 0.85)',
+        borderRadius: 6
       },
       {
         label: 'Số dư',
         data: chartSummaries.map((s) => s.balance),
-        backgroundColor: 'rgba(255, 193, 7, 0.85)',
-        borderRadius: 4
+        backgroundColor: 'rgba(245, 158, 11, 0.85)',
+        borderRadius: 6
       }
     ]
   };
@@ -62,15 +62,20 @@ export default function FundManagementPage({
   return (
     <div>
       {/* Layout trên cùng: Thông tin cơ bản của tháng đó + nút Thêm quỹ mới */}
-      <div className="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+      <div className="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
         <div>
-          <h4 className="mb-0 fw-bold">Quản lý thu chi quỹ</h4>
+          <div className="text-uppercase text-muted fw-bold" style={{ fontSize: '0.72rem', letterSpacing: '0.06em' }}>
+            Tài chính câu lạc bộ
+          </div>
+          <h3 className="mb-1 fw-bold text-dark" style={{ letterSpacing: '-0.02em' }}>
+            Quản lý thu chi quỹ
+          </h3>
           <span className="text-muted small">
-            Đang xem thông tin cơ bản: <strong>{formatMonthLabel(selectedMonth)}</strong>
+            Đang xem thông tin cơ bản: <strong className="text-dark">{formatMonthLabel(selectedMonth)}</strong>
           </span>
         </div>
         {!isReadOnly && (
-          <button type="button" className="btn btn-primary" onClick={onOpenAddFund}>
+          <button type="button" className="btn btn-indigo btn-modern" onClick={onOpenAddFund}>
             <i className="bi bi-plus-circle me-1"></i>
             Thêm Quỹ tháng mới
           </button>
@@ -78,56 +83,63 @@ export default function FundManagementPage({
       </div>
 
       {/* Top Month Overview Card */}
-      <div className="card border-0 shadow-sm mb-4">
-        <div className="card-body">
-          <div className="row g-3 text-center">
-            <div className="col-6 col-md-3 col-lg-2">
-              <div className="text-muted small">Tháng</div>
-              <div className="fw-bold fs-6">{formatMonthLabel(selectedMonth)}</div>
+      <div className="modern-card p-3 p-lg-4 mb-4">
+        <div className="row g-3 text-center">
+          <div className="col-6 col-md-3 col-lg-2">
+            <div className="text-muted small mb-1">Tháng</div>
+            <div className="fw-bold fs-6 text-dark">{formatMonthLabel(selectedMonth)}</div>
+          </div>
+          <div className="col-6 col-md-3 col-lg-2">
+            <div className="text-muted small mb-1">Số trận / Active</div>
+            <div className="fw-bold fs-6 text-dark tabular-nums">
+              {summary.matchCount} trận • {summary.activePlayerCount} người
             </div>
-            <div className="col-6 col-md-3 col-lg-2">
-              <div className="text-muted small">Số trận / Active</div>
-              <div className="fw-bold fs-6">
-                {summary.matchCount} trận • {summary.activePlayerCount} người
-              </div>
-            </div>
-            <div className="col-6 col-md-3 col-lg-2">
-              <div className="text-muted small">Dự thu</div>
-              <div className="fw-bold fs-6 text-primary">{formatVND(summary.expectedTotal)}</div>
-            </div>
-            <div className="col-6 col-md-3 col-lg-2">
-              <div className="text-muted small">Thực thu</div>
-              <div className="fw-bold fs-6 text-success">{formatVND(summary.actualTotal)}</div>
-            </div>
-            <div className="col-6 col-md-6 col-lg-2">
-              <div className="text-muted small">Tổng chi</div>
-              <div className="fw-bold fs-6 text-danger">{formatVND(summary.totalExpense)}</div>
-            </div>
-            <div className="col-6 col-md-6 col-lg-2">
-              <div className="text-muted small">Số dư tháng</div>
-              <div className={`fw-bold fs-6 ${summary.balance >= 0 ? 'text-success' : 'text-danger'}`}>
-                {formatVND(summary.balance)}
-              </div>
+          </div>
+          <div className="col-6 col-md-3 col-lg-2">
+            <div className="text-muted small mb-1">Dự thu</div>
+            <div className="fw-bold fs-6 text-primary tabular-nums">{formatVND(summary.expectedTotal)}</div>
+          </div>
+          <div className="col-6 col-md-3 col-lg-2">
+            <div className="text-muted small mb-1">Thực thu</div>
+            <div className="fw-bold fs-6 text-success tabular-nums">{formatVND(summary.actualTotal)}</div>
+          </div>
+          <div className="col-6 col-md-6 col-lg-2">
+            <div className="text-muted small mb-1">Tổng chi</div>
+            <div className="fw-bold fs-6 text-danger tabular-nums">{formatVND(summary.totalExpense)}</div>
+          </div>
+          <div className="col-6 col-md-6 col-lg-2">
+            <div className="text-muted small mb-1">Số dư tháng</div>
+            <div className={`fw-bold fs-6 tabular-nums ${summary.balance >= 0 ? 'text-success' : 'text-danger'}`}>
+              {formatVND(summary.balance)}
             </div>
           </div>
         </div>
       </div>
 
       {/* Chart.js Thống kê thu chi theo tháng */}
-      <div className="card border-0 shadow-sm mb-4">
-        <div className="card-header bg-white fw-semibold pt-3 border-bottom-0">
-          <i className="bi bi-bar-chart-fill me-2 text-primary"></i>
-          Biểu đồ Thu - Chi - Số dư qua các tháng
+      <div className="modern-card p-3 p-lg-4 mb-4">
+        <div className="d-flex align-items-center justify-content-between mb-3">
+          <h6 className="mb-0 fw-bold text-dark">
+            <i className="bi bi-bar-chart-fill me-2 text-primary"></i>
+            Biểu đồ Thu - Chi - Số dư qua các tháng
+          </h6>
         </div>
-        <div className="card-body" style={{ height: 280 }}>
+        <div style={{ height: 270 }}>
           {chartSummaries.length > 0 ? (
             <Bar
               data={barData}
               options={{
                 maintainAspectRatio: false,
-                plugins: { legend: { position: 'top' } },
+                plugins: {
+                  legend: {
+                    position: 'top',
+                    labels: { usePointStyle: true, padding: 16, font: { family: 'Plus Jakarta Sans', size: 12 } }
+                  }
+                },
                 scales: {
+                  x: { grid: { display: false } },
                   y: {
+                    grid: { color: 'rgba(148, 163, 184, 0.16)' },
                     ticks: {
                       callback: (val) => `${(Number(val) / 1000000).toFixed(1)}M`
                     }
@@ -142,19 +154,21 @@ export default function FundManagementPage({
       </div>
 
       {/* Bảng thống kê các thu chi theo tháng */}
-      <div className="card border-0 shadow-sm">
-        <div className="card-header bg-white py-3">
-          <h5 className="mb-0 fw-bold">
-            <i className="bi bi-table me-2 text-primary"></i>
+      <div className="modern-card overflow-hidden">
+        <div className="px-3 px-lg-4 py-3 border-bottom bg-white d-flex align-items-center gap-2">
+          <span className="kpi-icon-box kpi-icon-emerald" style={{ width: 34, height: 34, fontSize: '0.95rem' }}>
+            <i className="bi bi-table"></i>
+          </span>
+          <h5 className="mb-0 fw-bold text-dark" style={{ fontSize: '1.05rem' }}>
             Bảng thống kê thu chi theo tháng
           </h5>
         </div>
 
         <div className="table-responsive">
-          <table className="table table-hover align-middle mb-0">
-            <thead className="table-light">
+          <table className="table modern-table align-middle mb-0">
+            <thead>
               <tr>
-                <th>Tháng</th>
+                <th className="ps-3 ps-lg-4">Tháng</th>
                 <th className="text-center">Số trận</th>
                 <th className="text-center">Active</th>
                 <th className="text-end">Đóng / người</th>
@@ -162,13 +176,13 @@ export default function FundManagementPage({
                 <th className="text-end">Thực thu</th>
                 <th className="text-end">Tổng chi</th>
                 <th className="text-end">Số dư</th>
-                <th className="text-center">Thao tác</th>
+                <th className="text-center pe-3 pe-lg-4">Thao tác</th>
               </tr>
             </thead>
             <tbody>
               {monthSummaries.length === 0 ? (
                 <tr>
-                  <td colSpan="9" className="text-center text-muted py-4">
+                  <td colSpan="9" className="text-center text-muted py-5">
                     Chưa có quỹ tháng nào. Nhấn &quot;Thêm Quỹ tháng mới&quot; để bắt đầu.
                   </td>
                 </tr>
@@ -176,25 +190,32 @@ export default function FundManagementPage({
                 monthSummaries.map((item) => {
                   const rawFund = funds.find((f) => f.month === item.month);
                   return (
-                    <tr key={item.month} className={item.month === selectedMonth ? 'table-primary bg-opacity-10' : ''}>
-                      <td className="fw-bold">{formatMonthLabel(item.month)}</td>
-                      <td className="text-center">{item.matchCount}</td>
-                      <td className="text-center">{item.activePlayerCount}</td>
-                      <td className="text-end">{formatVND(item.contributionPerPlayer)}</td>
-                      <td className="text-end text-primary fw-semibold">{formatVND(item.expectedTotal)}</td>
-                      <td className="text-end text-success fw-semibold">{formatVND(item.actualTotal)}</td>
-                      <td className="text-end text-danger fw-semibold">{formatVND(item.totalExpense)}</td>
-                      <td className={`text-end fw-bold ${item.balance >= 0 ? 'text-success' : 'text-danger'}`}>
+                    <tr key={item.month} className={item.month === selectedMonth ? 'row-selected-month' : ''}>
+                      <td className="ps-3 ps-lg-4 fw-bold text-dark">
+                        {formatMonthLabel(item.month)}
+                        {item.month === selectedMonth && (
+                          <span className="pill-badge pill-emerald ms-2" style={{ fontSize: '0.68rem' }}>
+                            Đang chọn
+                          </span>
+                        )}
+                      </td>
+                      <td className="text-center tabular-nums">{item.matchCount}</td>
+                      <td className="text-center tabular-nums">{item.activePlayerCount}</td>
+                      <td className="text-end tabular-nums">{formatVND(item.contributionPerPlayer)}</td>
+                      <td className="text-end text-primary fw-semibold tabular-nums">{formatVND(item.expectedTotal)}</td>
+                      <td className="text-end text-success fw-semibold tabular-nums">{formatVND(item.actualTotal)}</td>
+                      <td className="text-end text-danger fw-semibold tabular-nums">{formatVND(item.totalExpense)}</td>
+                      <td className={`text-end fw-bold tabular-nums ${item.balance >= 0 ? 'text-success' : 'text-danger'}`}>
                         {formatVND(item.balance)}
                       </td>
-                      <td className="text-center">
+                      <td className="text-center pe-3 pe-lg-4">
                         {isReadOnly ? (
                           <span className="text-muted small">Chỉ xem</span>
                         ) : (
-                          <div className="btn-group btn-group-sm">
+                          <div className="d-inline-flex gap-1">
                             <button
                               type="button"
-                              className="btn btn-outline-primary"
+                              className="btn btn-sm btn-outline-primary rounded-3"
                               onClick={() => onEditFund(rawFund)}
                               title="Sửa thông tin quỹ tháng"
                             >
@@ -203,7 +224,7 @@ export default function FundManagementPage({
                             </button>
                             <button
                               type="button"
-                              className="btn btn-outline-warning text-dark"
+                              className="btn btn-sm btn-amber-soft rounded-3 fw-semibold"
                               onClick={() => onOpenUpdateExpensesForMonth(rawFund)}
                               title="Thêm / cập nhật tiền chi theo tuần"
                             >
@@ -212,7 +233,7 @@ export default function FundManagementPage({
                             </button>
                             <button
                               type="button"
-                              className="btn btn-outline-danger"
+                              className="btn btn-sm btn-outline-danger rounded-3"
                               onClick={() => {
                                 if (window.confirm(`Bạn có chắc muốn xóa quỹ ${formatMonthLabel(item.month)}?`)) {
                                   onDeleteFund(item.month);

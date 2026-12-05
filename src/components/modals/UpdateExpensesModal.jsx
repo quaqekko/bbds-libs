@@ -64,22 +64,25 @@ export default function UpdateExpensesModal({
   };
 
   return (
-    <div className="modal d-block" tabIndex="-1" style={{ backgroundColor: 'rgba(0,0,0,0.5)' }}>
+    <div className="modal d-block modern-modal-backdrop" tabIndex="-1">
       <div className="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
-        <div className="modal-content border-0 shadow">
-          <div className="modal-header bg-warning text-dark">
-            <h5 className="modal-title fw-bold">
-              <i className="bi bi-receipt-cutoff me-2"></i>
-              Cập nhật chi tiêu — {formatMonthLabel(fund.month)}
-            </h5>
+        <div className="modal-content modern-modal-content">
+          <div className="modal-header modern-modal-header">
+            <div className="d-flex align-items-center gap-2">
+              <span className="kpi-icon-box kpi-icon-amber" style={{ width: 36, height: 36, fontSize: '1rem' }}>
+                <i className="bi bi-receipt-cutoff"></i>
+              </span>
+              <h5 className="modal-title fw-bold mb-0">
+                Cập nhật chi tiêu — {formatMonthLabel(fund.month)}
+              </h5>
+            </div>
             <button type="button" className="btn-close" onClick={onClose}></button>
           </div>
 
           <form onSubmit={handleSubmit}>
-            <div className="modal-body">
+            <div className="modal-body p-4">
               {/* Read-only Fund Info */}
-              <div className="card bg-light border-0 mb-3">
-                <div className="card-body py-2">
+              <div className="rounded-3 bg-light border p-3 mb-4">
                   <div className="row g-2 text-center small">
                     <div className="col-6 col-md-3">
                       <div className="text-muted">Số trận</div>
@@ -98,7 +101,6 @@ export default function UpdateExpensesModal({
                       <div className="fw-bold text-success">{formatVND(summary.actualTotal)}</div>
                     </div>
                   </div>
-                </div>
               </div>
 
               <h6 className="fw-bold mb-3">
@@ -160,11 +162,11 @@ export default function UpdateExpensesModal({
               </div>
             </div>
 
-            <div className="modal-footer">
-              <button type="button" className="btn btn-outline-secondary" onClick={onClose}>
+            <div className="modal-footer modern-modal-footer">
+              <button type="button" className="btn btn-outline-secondary btn-modern" onClick={onClose}>
                 Hủy
               </button>
-              <button type="submit" className="btn btn-warning fw-semibold">
+              <button type="submit" className="btn btn-amber-soft btn-modern fw-semibold">
                 <i className="bi bi-save me-1"></i>
                 Lưu chi tiêu
               </button>

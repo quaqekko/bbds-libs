@@ -23,18 +23,20 @@ export default function GoogleSheetModal({
   if (!show) return null;
 
   return (
-    <div className="modal d-block" tabIndex="-1" style={{ backgroundColor: 'rgba(0,0,0,0.5)' }}>
+    <div className="modal d-block modern-modal-backdrop" tabIndex="-1">
       <div className="modal-dialog modal-lg modal-dialog-centered">
-        <div className="modal-content border-0 shadow">
-          <div className="modal-header bg-success text-white">
-            <h5 className="modal-title">
-              <i className="bi bi-file-earmark-spreadsheet-fill me-2"></i>
-              Kết nối Database Google Sheet
-            </h5>
-            <button type="button" className="btn-close btn-close-white" onClick={onClose}></button>
+        <div className="modal-content modern-modal-content">
+          <div className="modal-header modern-modal-header">
+            <div className="d-flex align-items-center gap-2">
+              <span className="kpi-icon-box kpi-icon-emerald" style={{ width: 36, height: 36, fontSize: '1rem' }}>
+                <i className="bi bi-file-earmark-spreadsheet-fill"></i>
+              </span>
+              <h5 className="modal-title fw-bold mb-0">Kết nối Database Google Sheet</h5>
+            </div>
+            <button type="button" className="btn-close" onClick={onClose}></button>
           </div>
 
-          <div className="modal-body">
+          <div className="modal-body p-4">
             <div className="alert alert-info small mb-3">
               <strong>Cách kết nối & bảo mật Google Sheet:</strong>
               <ol className="mb-0 ps-3 mt-1">
@@ -77,7 +79,7 @@ export default function GoogleSheetModal({
             <div className="d-flex flex-wrap gap-2">
               <button
                 type="button"
-                className="btn btn-success"
+                className="btn btn-emerald btn-modern"
                 disabled={!url.trim() || !isAuthenticated}
                 onClick={() => onPullFromSheet(url.trim())}
               >
@@ -86,7 +88,7 @@ export default function GoogleSheetModal({
               </button>
               <button
                 type="button"
-                className="btn btn-primary"
+                className="btn btn-indigo btn-modern"
                 disabled={!url.trim() || !isAuthenticated || !isAdmin}
                 onClick={() => onPushToSheet(url.trim())}
               >
@@ -95,7 +97,7 @@ export default function GoogleSheetModal({
               </button>
               <button
                 type="button"
-                className="btn btn-outline-danger ms-auto"
+                className="btn btn-outline-danger btn-modern ms-auto"
                 disabled={!isAdmin}
                 onClick={onResetDemo}
               >
@@ -105,8 +107,8 @@ export default function GoogleSheetModal({
             </div>
           </div>
 
-          <div className="modal-footer">
-            <button type="button" className="btn btn-secondary" onClick={onClose}>
+          <div className="modal-footer modern-modal-footer">
+            <button type="button" className="btn btn-outline-secondary btn-modern" onClick={onClose}>
               Đóng
             </button>
           </div>

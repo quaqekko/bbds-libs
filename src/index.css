@@ -1,15 +1,373 @@
-body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+:root {
+  --app-bg: #f3f6fb;
+  --app-surface: #ffffff;
+  --app-surface-subtle: #f8fafc;
+  --app-border: rgba(15, 23, 42, 0.08);
+  --app-text: #0f172a;
+  --app-text-muted: #64748b;
+  --app-primary: #10b981;
+  --app-primary-dark: #059669;
+  --app-indigo: #4f46e5;
+  --app-amber: #f59e0b;
+  --app-rose: #ef4444;
+  --app-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.03);
+  --app-shadow-md: 0 8px 24px -4px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+  --app-radius-lg: 18px;
+  --app-radius-md: 12px;
 }
 
-.table th[role="button"] {
+body,
+.app-body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--app-bg);
+  color: var(--app-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Navbar */
+.modern-navbar {
+  background: rgba(15, 23, 42, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 0.7rem;
+  padding-bottom: 0.7rem;
+}
+
+.brand-logo-badge {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
+}
+
+.nav-segmented {
+  background: rgba(255, 255, 255, 0.08);
+  padding: 4px;
+  border-radius: 12px;
+  gap: 4px;
+}
+
+.nav-segmented .nav-link {
+  border-radius: 9px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #cbd5e1;
+  padding: 0.42rem 0.95rem;
+  transition: all 0.18s ease;
+}
+
+.nav-segmented .nav-link:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.nav-segmented .nav-link.active {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.35);
+}
+
+.month-picker-pill {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  padding: 0.32rem 0.75rem;
+  color: #f8fafc;
+}
+
+.month-picker-pill input[type='month'] {
+  background: transparent;
+  color: #ffffff;
+  color-scheme: dark;
+  outline: none;
+  box-shadow: none;
+}
+
+/* Modern Cards & KPI */
+.modern-card {
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-lg);
+  box-shadow: var(--app-shadow-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.kpi-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--app-shadow-md);
+}
+
+.kpi-icon-box {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  flex-shrink: 0;
+}
+
+.kpi-icon-indigo {
+  background: rgba(79, 70, 229, 0.1);
+  color: #4f46e5;
+}
+
+.kpi-icon-emerald {
+  background: rgba(16, 185, 129, 0.12);
+  color: #059669;
+}
+
+.kpi-icon-rose {
+  background: rgba(239, 68, 68, 0.1);
+  color: #dc2626;
+}
+
+.kpi-icon-amber {
+  background: rgba(245, 158, 11, 0.14);
+  color: #d97706;
+}
+
+.kpi-icon-slate {
+  background: rgba(15, 23, 42, 0.08);
+  color: #334155;
+}
+
+/* Modern Buttons */
+.btn-modern {
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.875rem;
+  padding: 0.5rem 1rem;
+  transition: all 0.18s ease;
+}
+
+.btn-emerald {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  border: none;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.28);
+}
+
+.btn-emerald:hover,
+.btn-emerald:focus {
+  background: linear-gradient(135deg, #059669 0%, #047857 100%);
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(16, 185, 129, 0.35);
+}
+
+.btn-indigo {
+  background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+  border: none;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+}
+
+.btn-indigo:hover,
+.btn-indigo:focus {
+  background: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.btn-amber-soft {
+  background: #fef3c7;
+  border: 1px solid #fde68a;
+  color: #92400e;
+}
+
+.btn-amber-soft:hover:not(:disabled) {
+  background: #fde68a;
+  color: #78350f;
+}
+
+/* Modern Table */
+.modern-table {
+  --bs-table-bg: transparent;
+  --bs-table-hover-bg: rgba(16, 185, 129, 0.04);
+}
+
+.modern-table thead th {
+  background-color: #f8fafc;
+  color: #475569;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid var(--app-border);
+  padding-top: 0.85rem;
+  padding-bottom: 0.85rem;
+  white-space: nowrap;
+}
+
+.modern-table thead tr.filter-row th {
+  background-color: #ffffff;
+  text-transform: none;
+  letter-spacing: normal;
+  padding-top: 0.55rem;
+  padding-bottom: 0.55rem;
+}
+
+.modern-table tbody td {
+  padding-top: 0.85rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.05);
+  font-size: 0.9rem;
+}
+
+.modern-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.modern-table tbody tr.row-inactive {
+  background-color: #f8fafc;
+  opacity: 0.68;
+}
+
+.modern-table tbody tr.row-selected-month {
+  background-color: rgba(16, 185, 129, 0.06);
+}
+
+.table th[role='button'] {
   user-select: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-.table th[role="button"]:hover {
-  background-color: rgba(13, 110, 253, 0.08);
+.table th[role='button']:hover {
+  background-color: rgba(79, 70, 229, 0.07);
+  color: #312e81;
+}
+
+.player-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.82rem;
+  flex-shrink: 0;
+}
+
+.avatar-member {
+  background: rgba(79, 70, 229, 0.1);
+  color: #4338ca;
+}
+
+.avatar-guest {
+  background: rgba(245, 158, 11, 0.15);
+  color: #b45309;
 }
 
 .form-check-input {
   cursor: pointer;
+  border-color: #cbd5e1;
+}
+
+.form-check-input:checked {
+  background-color: #10b981;
+  border-color: #10b981;
+}
+
+.form-control,
+.form-select {
+  border-color: #e2e8f0;
+  border-radius: 10px;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+}
+
+/* Modern Modal */
+.modern-modal-backdrop {
+  background-color: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.modern-modal-content {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.28);
+  overflow: hidden;
+}
+
+.modern-modal-header {
+  background: #ffffff;
+  border-bottom: 1px solid var(--app-border);
+  padding: 1.25rem 1.5rem;
+}
+
+.modern-modal-footer {
+  background: #f8fafc;
+  border-top: 1px solid var(--app-border);
+  padding: 1rem 1.5rem;
+}
+
+/* Login Background */
+.login-mesh-bg {
+  background: radial-gradient(circle at 15% 20%, rgba(16, 185, 129, 0.22), transparent 40%),
+    radial-gradient(circle at 85% 80%, rgba(79, 70, 229, 0.22), transparent 40%),
+    linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+}
+
+.login-glass-card {
+  background: rgba(255, 255, 255, 0.98);
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 25px 60px -12px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+
+/* Soft Pill Badges */
+.pill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.pill-emerald {
+  background: rgba(16, 185, 129, 0.12);
+  color: #047857;
+}
+
+.pill-rose {
+  background: rgba(239, 68, 68, 0.12);
+  color: #b91c1c;
+}
+
+.pill-amber {
+  background: rgba(245, 158, 11, 0.15);
+  color: #b45309;
+}
+
+.pill-indigo {
+  background: rgba(79, 70, 229, 0.1);
+  color: #4338ca;
+}
+
+.pill-slate {
+  background: rgba(100, 116, 139, 0.12);
+  color: #475569;
 }

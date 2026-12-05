@@ -17,19 +17,26 @@ export default function LoginScreen({ onLogin, errorMessage }) {
   };
 
   return (
-    <div className="min-vh-100 d-flex align-items-center justify-content-center bg-light p-3">
-      <div className="card border-0 shadow-lg" style={{ maxWidth: 400, width: '100%' }}>
-        <div className="card-header bg-dark text-white text-center py-4 border-0 rounded-top">
-          <i className="bi bi-trophy-fill text-warning fs-1 d-block mb-2"></i>
-          <h4 className="mb-1 fw-bold">FC Club Manager</h4>
-          <p className="text-white-50 small mb-0">
+    <div className="min-vh-100 d-flex align-items-center justify-content-center login-mesh-bg p-3">
+      <div className="login-glass-card" style={{ maxWidth: 420, width: '100%' }}>
+        <div className="text-center pt-4 pb-3 px-4 border-bottom bg-light bg-opacity-50">
+          <div
+            className="brand-logo-badge mx-auto mb-3"
+            style={{ width: 54, height: 54, borderRadius: 16, fontSize: '1.5rem' }}
+          >
+            <i className="bi bi-trophy-fill"></i>
+          </div>
+          <h4 className="mb-1 fw-bold text-dark" style={{ letterSpacing: '-0.02em' }}>
+            FC Club Manager
+          </h4>
+          <p className="text-muted small mb-0">
             Đăng nhập để truy cập hệ thống quản lý đội bóng
           </p>
         </div>
 
-        <div className="card-body p-4">
+        <div className="p-4">
           {errorMessage && (
-            <div className="alert alert-danger py-2 small" role="alert">
+            <div className="alert alert-danger py-2 px-3 small rounded-3 border-0" role="alert">
               <i className="bi bi-exclamation-triangle-fill me-2"></i>
               {errorMessage}
             </div>
@@ -37,14 +44,14 @@ export default function LoginScreen({ onLogin, errorMessage }) {
 
           <form onSubmit={handleSubmit}>
             <div className="mb-3">
-              <label className="form-label fw-semibold">Tên đăng nhập</label>
+              <label className="form-label fw-semibold small text-secondary">Tên đăng nhập</label>
               <div className="input-group">
-                <span className="input-group-text">
+                <span className="input-group-text bg-light border-end-0 text-muted">
                   <i className="bi bi-person"></i>
                 </span>
                 <input
                   type="text"
-                  className="form-control"
+                  className="form-control border-start-0 ps-1"
                   placeholder="Nhập tên đăng nhập..."
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
@@ -55,14 +62,14 @@ export default function LoginScreen({ onLogin, errorMessage }) {
             </div>
 
             <div className="mb-4">
-              <label className="form-label fw-semibold">Mật khẩu</label>
+              <label className="form-label fw-semibold small text-secondary">Mật khẩu</label>
               <div className="input-group">
-                <span className="input-group-text">
+                <span className="input-group-text bg-light border-end-0 text-muted">
                   <i className="bi bi-lock"></i>
                 </span>
                 <input
                   type="password"
-                  className="form-control"
+                  className="form-control border-start-0 ps-1"
                   placeholder="Nhập mật khẩu..."
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
@@ -73,7 +80,7 @@ export default function LoginScreen({ onLogin, errorMessage }) {
 
             <button
               type="submit"
-              className="btn btn-primary w-100 fw-semibold py-2"
+              className="btn btn-emerald btn-modern w-100 py-2"
               disabled={loading}
             >
               {loading ? (

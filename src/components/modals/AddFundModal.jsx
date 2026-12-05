@@ -107,19 +107,23 @@ export default function AddFundModal({
   };
 
   return (
-    <div className="modal d-block" tabIndex="-1" style={{ backgroundColor: 'rgba(0,0,0,0.5)' }}>
+    <div className="modal d-block modern-modal-backdrop" tabIndex="-1">
       <div className="modal-dialog modal-lg modal-dialog-centered">
-        <div className="modal-content border-0 shadow">
-          <div className="modal-header bg-primary text-white">
-            <h5 className="modal-title">
-              <i className="bi bi-wallet2 me-2"></i>
-              {existingFund ? `Cập nhật Quỹ ${formatMonthLabel(month)}` : 'Thêm Quỹ tháng mới'}
-            </h5>
-            <button type="button" className="btn-close btn-close-white" onClick={onClose}></button>
+        <div className="modal-content modern-modal-content">
+          <div className="modal-header modern-modal-header">
+            <div className="d-flex align-items-center gap-2">
+              <span className="kpi-icon-box kpi-icon-indigo" style={{ width: 36, height: 36, fontSize: '1rem' }}>
+                <i className="bi bi-wallet2"></i>
+              </span>
+              <h5 className="modal-title fw-bold mb-0">
+                {existingFund ? `Cập nhật Quỹ ${formatMonthLabel(month)}` : 'Thêm Quỹ tháng mới'}
+              </h5>
+            </div>
+            <button type="button" className="btn-close" onClick={onClose}></button>
           </div>
 
           <form onSubmit={handleSubmit}>
-            <div className="modal-body">
+            <div className="modal-body p-4">
               <div className="row g-3">
                 <div className="col-md-6">
                   <label className="form-label fw-semibold">Tháng</label>
@@ -245,11 +249,11 @@ export default function AddFundModal({
               </div>
             </div>
 
-            <div className="modal-footer">
-              <button type="button" className="btn btn-outline-secondary" onClick={onClose}>
+            <div className="modal-footer modern-modal-footer">
+              <button type="button" className="btn btn-outline-secondary btn-modern" onClick={onClose}>
                 Hủy
               </button>
-              <button type="submit" className="btn btn-primary">
+              <button type="submit" className="btn btn-indigo btn-modern">
                 <i className="bi bi-check-lg me-1"></i>
                 Lưu Quỹ tháng
               </button>

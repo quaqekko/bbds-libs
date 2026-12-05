@@ -427,45 +427,53 @@ export default function App() {
   }
 
   return (
-    <div className="min-vh-100 d-flex flex-column bg-light">
+    <div className="min-vh-100 d-flex flex-column">
       {/* Top Navbar */}
-      <nav className="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm sticky-top">
+      <nav className="navbar navbar-expand-lg navbar-dark modern-navbar sticky-top">
         <div className="container-fluid px-3 px-lg-4">
-          <span className="navbar-brand fw-bold d-flex align-items-center">
-            <i className="bi bi-trophy-fill text-warning me-2"></i>
-            FC Club Manager
+          <span className="navbar-brand fw-bold d-flex align-items-center gap-2 mb-0">
+            <span className="brand-logo-badge">
+              <i className="bi bi-trophy-fill"></i>
+            </span>
+            <span className="d-flex flex-column lh-sm">
+              <span style={{ fontSize: '1.02rem', letterSpacing: '-0.01em' }}>BBDS FC Club Manager</span>
+              <span className="text-white-50 fw-normal" style={{ fontSize: '0.68rem' }}>
+                Quản lý đội bóng &amp; quỹ CLB
+              </span>
+            </span>
           </span>
 
           <div className="d-flex flex-wrap align-items-center gap-2 ms-auto">
-            <ul className="nav nav-pills me-2">
+            <ul className="nav nav-segmented me-1">
               <li className="nav-item">
                 <button
                   type="button"
-                  className={`nav-link py-1 px-3 ${activeTab === 'home' ? 'active' : 'text-white'}`}
+                  className={`nav-link border-0 ${activeTab === 'home' ? 'active' : ''}`}
                   onClick={() => setActiveTab('home')}
                 >
-                  <i className="bi bi-house-door me-1"></i>
+                  <i className="bi bi-grid-1x2-fill me-1"></i>
                   Trang chủ
                 </button>
               </li>
               <li className="nav-item">
                 <button
                   type="button"
-                  className={`nav-link py-1 px-3 ${activeTab === 'funds' ? 'active' : 'text-white'}`}
+                  className={`nav-link border-0 ${activeTab === 'funds' ? 'active' : ''}`}
                   onClick={() => setActiveTab('funds')}
                 >
-                  <i className="bi bi-cash-stack me-1"></i>
+                  <i className="bi bi-wallet2 me-1"></i>
                   Quản lý thu chi quỹ
                 </button>
               </li>
             </ul>
 
-            <div className="d-flex align-items-center bg-white rounded px-2 py-1">
-              <span className="text-muted small me-2 fw-semibold">Tháng:</span>
+            <div className="d-flex align-items-center month-picker-pill">
+              <i className="bi bi-calendar3 text-white-50 me-2 small"></i>
+              <span className="text-white-50 small me-2 fw-medium">Tháng:</span>
               <input
                 type="month"
-                className="form-control form-control-sm border-0 p-0 fw-bold"
-                style={{ width: 130 }}
+                className="form-control form-control-sm border-0 p-0 fw-semibold"
+                style={{ width: 132 }}
                 value={selectedMonth}
                 onChange={(e) => setSelectedMonth(e.target.value)}
               />
@@ -474,7 +482,8 @@ export default function App() {
             {(!scriptUrl || !isReadOnly) && (
               <button
                 type="button"
-                className={`btn btn-sm ${scriptUrl ? 'btn-success' : 'btn-outline-light'}`}
+                className={`btn btn-sm btn-modern ${scriptUrl ? 'btn-emerald' : 'btn-outline-light border-opacity-25'
+                  }`}
                 onClick={() => setShowSheetModal(true)}
               >
                 <i className="bi bi-file-earmark-spreadsheet me-1"></i>
@@ -483,14 +492,19 @@ export default function App() {
             )}
 
             {scriptUrl && auth?.user && (
-              <div className="d-flex align-items-center gap-2">
-                <span className={`badge ${auth.user.role === 'admin' ? 'bg-warning text-dark' : 'bg-info text-dark'}`}>
-                  <i className="bi bi-person-badge me-1"></i>
+              <div className="d-flex align-items-center gap-2 ps-1">
+                <span
+                  className={`pill-badge ${auth.user.role === 'admin'
+                      ? 'bg-warning bg-opacity-25 text-warning border border-warning border-opacity-25'
+                      : 'bg-info bg-opacity-25 text-info border border-info border-opacity-25'
+                    }`}
+                >
+                  <i className="bi bi-person-badge"></i>
                   {auth.user.username} ({auth.user.role === 'admin' ? 'Admin' : 'Chỉ xem'})
                 </span>
                 <button
                   type="button"
-                  className="btn btn-sm btn-outline-danger"
+                  className="btn btn-sm btn-outline-danger rounded-3"
                   onClick={handleLogout}
                   title="Đăng xuất"
                 >
@@ -503,7 +517,7 @@ export default function App() {
       </nav>
 
       {/* Main Content */}
-      <main className="container-fluid px-3 px-lg-4 py-4 flex-grow-1">
+      <main className="container-fluid px-3 px-lg-4 py-4 flex-grow-1" style={{ maxWidth: 1440 }}>
         {activeTab === 'home' ? (
           <HomeDashboard
             selectedMonth={selectedMonth}

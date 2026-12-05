@@ -30,19 +30,21 @@ export default function AddPlayerModal({ show, onClose, onAdd, selectedMonth }) 
   };
 
   return (
-    <div className="modal d-block" tabIndex="-1" style={{ backgroundColor: 'rgba(0,0,0,0.5)' }}>
+    <div className="modal d-block modern-modal-backdrop" tabIndex="-1">
       <div className="modal-dialog modal-dialog-centered">
-        <div className="modal-content border-0 shadow">
-          <div className="modal-header bg-success text-white">
-            <h5 className="modal-title">
-              <i className="bi bi-person-plus-fill me-2"></i>
-              Thêm cầu thủ mới
-            </h5>
-            <button type="button" className="btn-close btn-close-white" onClick={onClose}></button>
+        <div className="modal-content modern-modal-content">
+          <div className="modal-header modern-modal-header">
+            <div className="d-flex align-items-center gap-2">
+              <span className="kpi-icon-box kpi-icon-emerald" style={{ width: 36, height: 36, fontSize: '1rem' }}>
+                <i className="bi bi-person-plus-fill"></i>
+              </span>
+              <h5 className="modal-title fw-bold mb-0">Thêm cầu thủ mới</h5>
+            </div>
+            <button type="button" className="btn-close" onClick={onClose}></button>
           </div>
 
           <form onSubmit={handleSubmit}>
-            <div className="modal-body">
+            <div className="modal-body p-4">
               <div className="mb-3">
                 <label className="form-label fw-semibold">Tên cầu thủ</label>
                 <input
@@ -93,11 +95,11 @@ export default function AddPlayerModal({ show, onClose, onAdd, selectedMonth }) 
               </div>
             </div>
 
-            <div className="modal-footer">
-              <button type="button" className="btn btn-outline-secondary" onClick={onClose}>
+            <div className="modal-footer modern-modal-footer">
+              <button type="button" className="btn btn-outline-secondary btn-modern" onClick={onClose}>
                 Hủy
               </button>
-              <button type="submit" className="btn btn-success">
+              <button type="submit" className="btn btn-emerald btn-modern">
                 <i className="bi bi-plus-circle me-1"></i>
                 Thêm cầu thủ
               </button>
