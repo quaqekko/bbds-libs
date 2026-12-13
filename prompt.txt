@@ -1,0 +1,18 @@
+Hãy tạo cho tôi hệ thông web chạy reactjs+boostrap5+chartjs+database on google sheet với mục đích:
++Quản lý thông tin đội bóng bao gồm cầu thủ, tiền quỹ
+- Lưu thông tin các thành viên của đội bóng: tên, type (Ngoại Binh hoặc không), Trạng thái (tháng hiện tại có đang active/deactive, lưu dạng array kèm tháng), Đóng quỹ (số tiền đóng, mặc định theo quản lý tiền đóng, lưu dạng array kèm tháng). Có lịch sử điểm danh, đóng tiền theo tháng phụ vụ thống kê, chart, tháng vào đội
+- Quản tiền quỹ: Số tiền sân, tiền nước, số trận, tháng, số cầu thủ active trong tháng, tổng số tiền dự thu(=(tiền sân+nước*số cầu thủ active)*số trận), số tiền đóng (có thể sửa), tổng thu thực tế (số tiền đóng*số cầu thủ đã đóng),số tiền dư (của tháng đó), tiền chi (theo số trận của tháng). Tiền chi sẽ chi theo tuần cua thang do
++ Giao diện hiển thị:
+- Trang chủ: 
+* Layout tổng hợp thông tin của tháng: Số trận, số tiền đóng trên mỗi cầu thủ, số tiền cần đóng, số tiền đã đóng và còn thiếu; số cầu thủ đang active, số cầu thủ đã đóng / chưa đóng;
+* Layout phụ: Có nút thêm Quỹ tháng mới, click vào sẽ hiển thị popup với Số tiền sân, tiền nước, số trận, tháng, số cầu thủ active trong tháng, 1 số trường khác sẽ tự động tính toán để hiển thị: tổng số tiền dự thu (không thể nhập), số tiền đóng (có thể sửa), tổng thu thực tế (không thể nhập); có nút Cập nhật chi tiêu: Hiển thị tương thông tin quỹ của tháng đó (không sửa được) và số các input (dựa theo số trận) để nhập khoản chi của tháng đó. 
+*Bảng Danh sách tất cả các cầu thủ, sort theo cầu thủ đang active, có filter theo cột, cột trạng thái active và cột trạng thái đóng quý hiển thị dạng check box để có thể sửa nha, có cột edit khi click vào sẽ sửa nhanh: tên, số tiền đóng, type.
+* Có nút thêm cầu thủ, click vào sẽ hiển thị popup với các thông tin cơ bản: Tên, type, tháng vào đội
+
+- Trang quản lý thu chi quỹ:
+* Layout trên cùng Hiển thị thông tin cơ bản của tháng đó, 1 nút thêm quỹ mới tương tự và hiển thị tương tự như click ở trang chủ;
+* Bảng thống kê các thu chi theo tháng, có nút edit để để cập nhật lại thông tin của quỹ theo tháng đó: Thêm tiền chi
+
+
+v2
+Hãy cập nhật 1 số thông tin sau: Type hiển thị dạng sub bên dưới cầu thủ, thêm cột Trạng thái active của tháng trước (để tham khảo);  layout Tổng hợp thêm thông tin Chi tiêu trong tháng và số dư còn lại
